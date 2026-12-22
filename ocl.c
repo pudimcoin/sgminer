@@ -215,22 +215,25 @@ _clState *initCl(unsigned int gpu, char *name, size_t nameSize, algorithm_t *alg
 
   applog(LOG_INFO, "List of devices:");
 
-  for (int i = 0; i < numDevices; ++i)	{
-    size_t tmpsize;
-    if (clGetDeviceInfo(devices[i], CL_DEVICE_NAME, 0, NULL, &tmpsize) != CL_SUCCESS) {
-      applog(LOG_ERR, "Error while getting the length of the name for GPU #%d.", i);
-      return NULL;
-    }
+  {
+    int i;
+    for (i = 0; i < (int)numDevices; ++i) {
+      size_t tmpsize;
+      if (clGetDeviceInfo(devices[i], CL_DEVICE_NAME, 0, NULL, &tmpsize) != CL_SUCCESS) {
+        applog(LOG_ERR, "Error while getting the length of the name for GPU #%d.", i);
+        return NULL;
+      }
 
-    // Does the size include the NULL terminator? Who knows, just add one, it's faster than looking it up.
-    pbuff[i] = (char *)alloca(sizeof(char) * (tmpsize + 1));
-    if (clGetDeviceInfo(devices[i], CL_DEVICE_NAME, sizeof(char) * tmpsize, pbuff[i], NULL) != CL_SUCCESS) {
-      applog(LOG_ERR, "Error while attempting to get device information.");
-		  return NULL;
-    }
+      // Does the size include the NULL terminator? Who knows, just add one, it's faster than looking it up.
+      pbuff[i] = (char *)alloca(sizeof(char) * (tmpsize + 1));
+      if (clGetDeviceInfo(devices[i], CL_DEVICE_NAME, sizeof(char) * tmpsize, pbuff[i], NULL) != CL_SUCCESS) {
+        applog(LOG_ERR, "Error while attempting to get device information.");
+        return NULL;
+      }
 
-    applog(LOG_INFO, "\t%i\t%s", i, pbuff[i]);
-	}
+      applog(LOG_INFO, "\t%i\t%s", i, pbuff[i]);
+    }
+  }
 	
 	applog(LOG_INFO, "Selected %d: %s", gpu, pbuff[gpu]);
   strncpy(name, pbuff[gpu], nameSize);

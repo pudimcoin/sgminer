@@ -641,6 +641,7 @@ static cl_int queue_whirlpoolx_kernel(struct __clState *clState, struct _dev_blk
   uint64_t midblock[8], key[8] = { 0 }, tmp[8] = { 0 };
   cl_ulong le_target;
   cl_int status;
+  int i, x;
 
   le_target = *(cl_ulong *)(blk->work->device_target + 24);
   flip80(clState->cldata, blk->work->data);
@@ -648,18 +649,18 @@ static cl_int queue_whirlpoolx_kernel(struct __clState *clState, struct _dev_blk
   memcpy(midblock, clState->cldata, 64);
 
   // midblock = n, key = h
-  for (int i = 0; i < 10; ++i) {
+  for (i = 0; i < 10; ++i) {
     tmp[0] = WHIRLPOOL_ROUND_CONSTANTS[i];
     whirlpool_round(key, tmp);
     tmp[0] = 0;
     whirlpool_round(midblock, tmp);
 
-    for (int x = 0; x < 8; ++x) {
+    for (x = 0; x < 8; ++x) {
       midblock[x] ^= key[x];
     }
   }
 
-  for (int i = 0; i < 8; ++i) {
+  for (i = 0; i < 8; ++i) {
     midblock[i] ^= ((uint64_t *)(clState->cldata))[i];
   }
 

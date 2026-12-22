@@ -170,8 +170,9 @@ void whirlpoolx_hash(void *state, const void *input)
 	whirlpool_hash((uint8_t *)input, 80, digest);
 	
 	uint8_t digest_xored[32]; 
+	uint32_t i;
 
-	for (uint32_t i = 0; i < (64 / 2); i++)
+	for (i = 0; i < (64 / 2); i++)
 	{
 		digest_xored[i] =
 			digest[i] ^ digest[i + ((64 / 2) / 2)]
