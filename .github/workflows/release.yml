@@ -31,7 +31,7 @@ jobs:
           chmod +x autogen.sh
           git submodule update --init --recursive || true
           ./autogen.sh
-          CFLAGS="-O2 -fcommon -DCL_TARGET_OPENCL_VERSION=120 -Wall -Wno-error" ./configure --disable-adl --disable-git-version --without-curses
+          CFLAGS="-O2 -std=gnu89 -fcommon -DCL_TARGET_OPENCL_VERSION=120 -Wall -Wno-error" ./configure --disable-adl --disable-git-version --without-curses
           make -j "$(nproc)"
           mkdir -p dist
           strip -s sgminer
@@ -75,7 +75,7 @@ jobs:
         run: |
           git submodule update --init --recursive || true
           ./autogen.sh
-          CFLAGS="-O2 -fcommon -DCL_TARGET_OPENCL_VERSION=120 -Wall -Wno-error -Wno-deprecated-declarations" \
+          CFLAGS="-O2 -std=gnu89 -fcommon -DCL_TARGET_OPENCL_VERSION=120 -Wall -Wno-error -Wno-deprecated-declarations" \
             CPPFLAGS="-I/ucrt64/include" \
             LDFLAGS="-L/ucrt64/lib" \
             ./configure --disable-adl --disable-git-version --without-curses
