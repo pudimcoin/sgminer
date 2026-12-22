@@ -30,7 +30,8 @@ jobs:
           sed -i 's/\r$//' autogen.sh configure.ac Makefile.am
           chmod +x autogen.sh
           git submodule update --init --recursive || true
-          CFLAGS="-O2 -fcommon -DCL_TARGET_OPENCL_VERSION=120 -Wall -Wno-error" ./autogen.sh --disable-adl --disable-git-version --without-curses
+          ./autogen.sh
+          CFLAGS="-O2 -fcommon -DCL_TARGET_OPENCL_VERSION=120 -Wall -Wno-error" ./configure --disable-adl --disable-git-version --without-curses
           make -j "$(nproc)"
           mkdir -p dist
           strip -s sgminer
@@ -73,10 +74,11 @@ jobs:
       - name: Build sgminer.exe (Windows x64)
         run: |
           git submodule update --init --recursive || true
+          ./autogen.sh
           CFLAGS="-O2 -fcommon -DCL_TARGET_OPENCL_VERSION=120 -Wall -Wno-error -Wno-deprecated-declarations" \
             CPPFLAGS="-I/ucrt64/include" \
             LDFLAGS="-L/ucrt64/lib" \
-            ./autogen.sh --disable-adl --disable-git-version --without-curses
+            ./configure --disable-adl --disable-git-version --without-curses
           make -j "$(nproc)"
           mkdir -p dist
           strip -s sgminer.exe
